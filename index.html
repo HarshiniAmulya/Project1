@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Predictor - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card" id="auth-box">
+            <h2 style="margin-top:0">Welcome to Student Predictor</h2>
+            <div class="role-selector">
+                <button onclick="setRole('Student')">Student/Parent</button>
+                <button onclick="setRole('Teacher')">Teacher</button>
+            </div>
+            
+            <form id="loginForm">
+                <h3 id="form-title">Student Login</h3>
+                <input type="text" id="identifier" placeholder="USN or College Email" required>
+                <input id="password" type="password" placeholder="Password" required>
+                <button type="submit" class="ai-btn">Login</button>
+                <p>New user? <a href="#" onclick="toggleForm()">Register here</a></p>
+            </form>
+        </div>
+    </div>
+    <!-- Registration Modal -->
+    <div id="registerModal">
+        <div class="modal-content">
+            <h3>Register</h3>
+            <input id="regEmail" type="text" placeholder="Email or USN">
+            <input id="regPassword" type="password" placeholder="Password">
+            <select id="regRole"><option>Student</option><option>Teacher</option><option>Parent</option></select>
+            <div style="text-align:right; margin-top:8px;">
+                <button onclick="hideRegisterModal()" style="margin-right:8px;">Cancel</button>
+                <button onclick="submitRegistration()" class="ai-btn">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load PDF.js first (used by AI summary) then app script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

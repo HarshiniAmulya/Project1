@@ -1,0 +1,75 @@
+:root{
+	--bg: #f4f7f6;
+	--primary: #2980b9;
+	--accent: #8e44ad;
+	--muted: #7f8c8d;
+}
+
+body {
+	font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+	background: var(--bg);
+	min-height: 100vh;
+	margin: 0;
+	color: #2c3e50;
+}
+
+/* General container for simple pages */
+.container {
+	max-width: 980px;
+	margin: 40px auto;
+	padding: 20px;
+}
+
+/* Login specific container (centered card) */
+.login-container { display:flex; align-items:center; justify-content:center; min-height:100vh; }
+.login-card { background: #ffffff; padding: 28px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); width: 380px; }
+
+input {
+	width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #e1e6ea; border-radius: 6px; box-sizing: border-box;
+}
+
+button {
+	padding: 10px 14px; background: var(--primary); color: white; border: none; cursor: pointer; border-radius: 6px;
+}
+
+.role-selector { display: flex; gap: 10px; margin-bottom: 14px; }
+.role-selector button{ flex:1; background:#34495e }
+
+/* Dashboard layout */
+.dashboard-container { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; background: #2c3e50; color: white; padding: 24px 18px; box-shadow: 2px 0 8px rgba(0,0,0,0.06); }
+.sidebar h2{ margin-top:0; font-size:1.1rem }
+.sidebar ul { list-style: none; padding: 0; margin: 16px 0 0 0 }
+.sidebar ul li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.sidebar a { color: white; text-decoration: none; display:block }
+
+.content { flex: 1; padding: 28px; background: linear-gradient(180deg,#ecf0f1, #f7fafb); }
+.card { background: white; padding: 18px; border-radius: 10px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(12,35,50,0.04); }
+
+.topbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:18px }
+.topbar .user{ font-weight:600 }
+
+.progress-bar-container { background: #eee; border-radius: 999px; height: 28px; width: 100%; margin: 10px 0; }
+.progress-bar { background: #27ae60; height: 100%; border-radius: 999px; text-align: center; color: white; line-height:28px; font-weight:600 }
+
+.ai-btn { background: var(--accent); color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+.ai-btn.secondary{ background: #2980b9 }
+.ai-response { margin-top: 14px; padding: 12px; background: #fff; border-left: 4px solid var(--accent); min-height: 80px; }
+
+/* Modal */
+#registerModal { display:none; position:fixed; left:0; top:0; right:0; bottom:0; align-items:center; justify-content:center; background: rgba(0,0,0,0.4); z-index:40 }
+#registerModal .modal-content{ background:white; padding:20px; width:320px; border-radius:8px }
+
+/* Tables */
+table{ width:100%; border-collapse:collapse }
+table th, table td{ padding:10px; border-bottom:1px solid #eef3f5 }
+
+/* Small screens */
+@media (max-width:900px){
+	.sidebar{ display:none }
+	.dashboard-container{ flex-direction:column }
+	.login-card{ width:92% }
+}
+
+/* Utility */
+.muted{ color: var(--muted) }

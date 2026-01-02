@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parent Portal - Performance Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar" style="background: #27ae60;">
+            <h2>Parent Portal</h2>
+            <ul>
+                <li><a href="#">Ward's Progress</a></li>
+                <li><a href="#">Attendance Report</a></li>
+                <li><a href="#">Teacher Feedback</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <div class="topbar">
+                <div><h1 style="margin:0">Student: Rahul Verma (1VT21CS002)</h1></div>
+                <div class="user">Parent</div>
+            </div>
+
+            <div id="parent-alert" class="card" style="border-left: 10px solid #e74c3c;">
+                <h3 style="color: #e74c3c;">⚠️ Early Alert Notification</h3>
+                <p>Your ward's attendance in <strong>Computer Networks</strong> has fallen below 75%. Please contact the department head.</p>
+            </div>
+
+            <div class="card">
+                <h3>Current Academic Standing</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 68%; background: #f39c12;">68% Overall</div>
+                </div>
+                <p><em>AI Prediction: Likely to score B+ in Final Exams if attendance improves.</em></p>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Extract USN from header text if present and load parent data and alerts
+        (async function(){
+            const header = document.querySelector('header h1');
+            if (header) {
+                const m = header.innerText.match(/\(([^)]+)\)/);
+                const usn = m ? m[1].trim() : null;
+                if (usn) {
+                    loadParentData(usn);
+                    // load alerts
+                    try {
+                        const res = await fetch('/api/alerts/' + encodeURIComponent(usn));
+                        const alerts = await res.json();
+                        const parentAlert = document.getElementById('parent-alert');
+                        if (alerts.length && parentAlert) {
+                            parentAlert.innerHTML = `<h3 style="color:#e74c3c;">⚠️ Early Alert Notification</h3><p>${alerts[alerts.length-1].message}</p>`;
+                        }
+                    } catch (err) { console.error(err); }
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

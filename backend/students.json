@@ -1,0 +1,20 @@
+[
+	{
+		"usn": "1VT21CS001",
+		"name": "Aditi Sharma",
+		"attendance": 88,
+		"marks": 82
+	},
+	{
+		"usn": "1VT21CS002",
+		"name": "Rahul Verma",
+		"attendance": 62,
+		"marks": 68
+	},
+	{
+		"usn": "1VT21CS003",
+		"name": "Sneha Patel",
+		"attendance": 75,
+		"marks": 74
+	}
+]

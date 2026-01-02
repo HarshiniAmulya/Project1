@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2>Predictor AI</h2>
+            <ul>
+                <li><a href="#attendance">Attendance Tracker</a></li>
+                <li><a href="#copilot">AI Copilot (Notes)</a></li>
+                <li><a href="#study-plan">Personal Study Plan</a></li>
+                <li><a href="#alerts">Early Alerts</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <div class="topbar">
+                <div>
+                    <h1 style="margin:0">Welcome Back, Student</h1>
+                    <div id="attendance-alert" class="muted">Status: On Track ✅</div>
+                </div>
+                <div class="user">Student</div>
+            </div>
+
+            <section id="attendance" class="card">
+                <h3>Digital Attendance Analytics</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 82%;">82%</div>
+                </div>
+                <p>You have attended 41/50 lectures.</p>
+            </section>
+            
+            <section class="card">
+    <h3>Performance Trend & Prediction</h3>
+    <canvas id="performanceChart" width="400" height="200"></canvas>
+    <p id="prediction-text" style="margin-top:15px; font-weight: bold; color: #466583;"></p>
+</section>
+
+
+            <section id="copilot" class="card">
+                <h3>VTU AI Copilot</h3>
+                <p>Upload your notes or VTU Question Papers (PDF) to get summaries and important topics.</p>
+                <input type="file" id="fileInput" accept=".pdf,.txt">
+                <button onclick="startAISummary()" class="ai-btn">Summarize with AI</button>
+                
+                <div id="ai-output" class="ai-response">
+                    <p><em>Waiting for upload...</em></p>
+                </div>
+            </section>
+                        <section id="study-plan" class="card">
+                            <h3>AI Personal Study Plan</h3>
+                            <p>Enter your subjects and exam date to generate a custom VTU study schedule.</p>
+                            <div class="input-group">
+                                <input type="text" id="subjects" placeholder="Enter subjects (e.g., Math, Java, OS)">
+                                <input type="number" id="daysLeft" placeholder="Days left for exam">
+                                <button onclick="generateStudyPlan()" class="ai-btn secondary">Generate Plan</button>
+                            </div>
+                            <div id="plan-output" class="ai-response"></div>
+                        </section>
+
+            <section class="card">
+                <h3>Class Comparison Analytics</h3>
+                <canvas id="comparisonChart"></canvas>
+                <p id="analytics-insight" style="font-size: 0.9rem; color: #555; margin-top: 10px;"></p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

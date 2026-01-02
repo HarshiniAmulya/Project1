@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2>Teacher Panel</h2>
+            <ul>
+                <li><a href="#">Attendance Entry</a></li>
+                <li><a href="#">Performance Reports</a></li>
+                <li><a href="#">Send Early Alerts</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <div class="topbar">
+                <div><h1 style="margin:0">Attendance Management</h1></div>
+                <div class="user">Teacher</div>
+            </div>
+            <div class="card">
+                <label>Select Section:</label>
+                <select id="sectionSelect">
+                    <option>Section A (CSE)</option>
+                    <option>Section B (CSE)</option>
+                    <option>Section C (ISE)</option>
+                </select>
+                
+                <table style="width:100%; margin-top: 20px; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #34495e; color: white;">
+                            <th style="padding: 10px;">USN</th>
+                            <th>Student Name</th>
+                            <th>Attendance %</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-students-body">
+                        <!-- Student rows will be loaded via script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
